@@ -5,3 +5,5 @@
 
 # Hardware
 [Komponenten](https://github.com/LDUOL/EcoTrail/wiki/Komponenten)
+
+[Gehäuse](https://github.com/LDUOL/EcoTrail/wiki/Gehäuse)
