@@ -14,4 +14,4 @@
 # Benutzerhandbuch
 [Inbetriebnahme](https://github.com/LDUOL/EcoTrail/wiki/Inbetriebnahme)
 
-[Known-Issues](https://github.com/LDUOL/EcoTrail/wiki/Known-Issues)
+[Known Issues](https://github.com/LDUOL/EcoTrail/wiki/Known-Issues)
