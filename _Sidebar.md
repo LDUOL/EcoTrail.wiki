@@ -10,3 +10,8 @@
 
 # Software
 [Code](https://github.com/LDUOL/EcoTrail/wiki/Code)
+
+# Benutzerhandbuch
+[Inbetriebnahme](https://github.com/LDUOL/EcoTrail/wiki/Inbetriebnahme)
+
+[Known-Issues](https://github.com/LDUOL/EcoTrail/wiki/Known-Issues)
