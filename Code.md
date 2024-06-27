@@ -55,7 +55,7 @@ int buttonState = LOW;
 ```
 In dem 1. Abschnitt des Codes werden zunächst sämtliche Bibliotheken für die Komponenten importiert. Daraufhin werden die WLAN-Zugangsdaten für die Internetverbindung definiert. Es folgt die Initialisierung des Webservers, der PINs und der Sensorobjekte. Zudem werden verschiedene Variablen für den Schrittzähler und die spätere Display-Ausgabe per Knopfsteuerung festgelegt.
 
-### 2. Abschnitt
+### 2. Abschnitt (setup())
 
 ```C++
 void setup() {
@@ -125,7 +125,7 @@ In diesem Abschnitt werden die LEDs, das LCD-Display und der Button initialisier
 Um das Debugging einfacher zu gestalten, werden sämtliche Informationen auf dem Serial Monitor ausgegeben.
 Des Weiteren wird das Accelerometer durch verschiedene Methoden darauf programmiert, Bewegungen bzw. Schritte festzustellen. Unter anderem werden hier Schwellenwert (" mpu.setMotionDetectionThreshold") und Pufferzeit (" mpu.setMotionDetectionDuration") festgelegt.
 
-### 3. Abschnitt
+### 3. Abschnitt (loop())
 
 ```C++
 void loop() {
