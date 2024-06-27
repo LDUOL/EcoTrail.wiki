@@ -53,7 +53,7 @@ unsigned long debounceDelay = 50;
 int lastButtonState = LOW;
 int buttonState = LOW;
 ```
-In dem 1. Abschnitt des Codes werden zunächst sämtliche Bibliotheken für die Komponenten importiert. Daraufhin werden die WLAN-Zugangsdaten für die Internetverbindung definiert. Es folgt die Initialisierung des Webservers, der PINs und der Sensorobjekte. Zudem werden verschiedene Variablen für den Schrittzähler und die spätere Display-Ausgabe per Knopfsteuerung festgelegt.
+In dem 1. Abschnitt des Codes werden zunächst sämtliche Bibliotheken für die Komponenten importiert. Daraufhin werden die WLAN-Zugangsdaten für die Internetverbindung definiert.Es folgt die Initialisierung des Webservers, der PINs und der Sensorobjekte. Zudem werden verschiedene Variablen für den Schrittzähler und die spätere Display-Ausgabe per Knopfsteuerung festgelegt.
 
 ### 2. Abschnitt (setup())
 
@@ -122,7 +122,9 @@ void setup() {
 }
 ```
 In diesem Abschnitt werden die LEDs, das LCD-Display und der Button initialisiert. Zusätzlich werden alle Sensoren angesteuert. Sollten bestimmte Komponenten nicht korrekt angeschlossen sein, dann würde das Programm an dieser Stelle pausieren und auf die Verbindung zum Sensor warten.
+
 Um das Debugging einfacher zu gestalten, werden sämtliche Informationen auf dem Serial Monitor ausgegeben.
+
 Des Weiteren wird das Accelerometer durch verschiedene Methoden darauf programmiert, Bewegungen bzw. Schritte festzustellen. Unter anderem werden hier Schwellenwert (" mpu.setMotionDetectionThreshold") und Pufferzeit (" mpu.setMotionDetectionDuration") festgelegt.
 
 ### 3. Abschnitt (loop())
@@ -236,7 +238,10 @@ void loop() {
   delay(500); // Passe die Verzögerung nach Bedarf an
 }
 ```
-In dem loop(){...}-Abschnitt beginnt nun das eigentliche Hauptprogramm. Zu Beginn des Loops wird der Knopfzustand ausgelesen und abgespeichert. Dementsprechend wird auch die Variable für den "ScreenState" angepasst. Daraufhin werden die Sensorwerte ausgelesen und darauf basierend die LEDs gesteuert. Beim Erreichen bestimmter Schwellenwerte leuchtet die grüne, gelbe oder rote LED. Danach werden die Sensorwerte zwecks Debugging auf dem Serial Monitor ausgegeben. 
+In dem loop(){...}-Abschnitt beginnt nun das eigentliche Hauptprogramm. Zu Beginn des Loops wird der Knopfzustand ausgelesen und abgespeichert. Dementsprechend wird auch die Variable für den "ScreenState" angepasst. 
+
+Daraufhin werden die Sensorwerte ausgelesen und darauf basierend die LEDs gesteuert. Beim Erreichen bestimmter Schwellenwerte leuchtet die grüne, gelbe oder rote LED. Danach werden die Sensorwerte zwecks Debugging auf dem Serial Monitor ausgegeben. 
+
 Je nach zuvor festgelegten "ScreenState" werden nun auf dem LCD-Display die entsprechenden Sensorwerte ausgegeben. Auf dem ersten Bildschirm werden Temperatur und Gaserkennung ausgegeben, auf den zweiten Bildschirm werden Luftdruck und Höhe angezeigt, und auf dem dritten Bildschirm wird die Anzahl der Schritte ausgegeben.
 
 ### 4. Abschnitt (handleRoot- und handleNotFound-Methode)
