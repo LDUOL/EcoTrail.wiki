@@ -126,3 +126,142 @@ Um das Debugging einfacher zu gestalten, werden sämtliche Informationen auf dem
 Des Weiteren wird das Accelerometer durch verschiedene Methoden darauf programmiert, Bewegungen bzw. Schritte festzustellen. Unter anderem werden hier Schwellenwert (" mpu.setMotionDetectionThreshold") und Pufferzeit (" mpu.setMotionDetectionDuration") festgelegt.
 
 ### 3. Abschnitt
+
+```C++
+void loop() {
+  server.handleClient();
+
+  // Lese den Buttonzustand
+  int reading = digitalRead(BUTTON_PIN);
+
+  // Prüfe auf Button-Druck
+  if (reading != lastButtonState) {
+    lastDebounceTime = millis();
+  }
+
+  if ((millis() - lastDebounceTime) > debounceDelay) {
+    if (reading != buttonState) {
+      buttonState = reading;
+      if (buttonState == LOW) {
+        screenState = (screenState + 1) % 3;
+      }
+    }
+  }
+
+  lastButtonState = reading;
+
+  if (mpu.getMotionInterruptStatus()) {
+      stepCounter++;
+      delay(10);
+  }
+  // Lese MP135 Sensorwert
+  int mp135Value = analogRead(MP135_PIN);
+
+  // Lese BMP280 Sensorwerte
+  float temperature = bmp.readTemperature();
+  float pressure = bmp.readPressure();
+  float altitude = bmp.readAltitude(1021.00); // Adjust for your local sea level pressure
+
+  // LED Steuerung basierend auf Temperatur und Druck
+  if (temperature > 35.0 || pressure < 950.0 || mp135Value < 512) {
+    digitalWrite(RED_LED_PIN, HIGH);
+    digitalWrite(YELLOW_LED_PIN, LOW);
+    digitalWrite(GREEN_LED_PIN, LOW);
+  } else if ((temperature >= 30.0 && temperature <= 35.0) || (pressure >= 950.0 && pressure <= 1000.0) || (mp135Value <= 1023 && mp135Value >=513)) {
+    digitalWrite(RED_LED_PIN, LOW);
+    digitalWrite(YELLOW_LED_PIN, HIGH);
+    digitalWrite(GREEN_LED_PIN, LOW);
+  } else {
+    digitalWrite(RED_LED_PIN, LOW);
+    digitalWrite(YELLOW_LED_PIN, LOW);
+    digitalWrite(GREEN_LED_PIN, HIGH);
+  }
+
+  // Werte auf Serial für Debugging ausgeben
+  Serial.print("MP135 Value: ");
+  if (mp135Value < 1024) {
+    Serial.print("Gefährliches Gas erkannt");
+  } else {
+    Serial.print("Kein schädliches Gas");
+  }
+  Serial.println(mp135Value);
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+  Serial.print("Pressure: ");
+  Serial.print(pressure);
+  Serial.println(" Pa");
+  Serial.print("Altitude: ");
+  Serial.print(altitude);
+  Serial.println(" m");
+  Serial.print("Steps: ");
+  Serial.println(stepCounter);
+  
+
+  // Werte auf dem LCD basierend auf dem Bildschirmstatus anzeigen
+  lcd.clear();
+  switch (screenState) {
+    case 0:
+      // Erster Bildschirm: MP135 und Temperatur
+      lcd.setCursor(0, 0);
+      lcd.print("Temp.:");
+      lcd.print(temperature);
+      lcd.print("C");
+      lcd.setCursor(0, 1);
+      if (mp135Value < 1024) {
+        lcd.print("!GAS-GEFAHR!");
+      } else {
+        lcd.print("Keine Gas-Gefahr");
+      }
+      break;
+    case 1:
+      // Zweiter Bildschirm: Druck und Höhe
+      lcd.setCursor(0, 0);
+      lcd.print("Druck:");
+      lcd.print(pressure / 100); // Convert Pa to hPa
+      lcd.print("hPa");
+      lcd.setCursor(0, 1);
+      lcd.print("Hoehe:");
+      lcd.print(altitude);
+      lcd.print("m");
+      break;
+    case 2:
+      // Dritter Bildschirm: Schrittzähler
+      lcd.setCursor(0, 0);
+      lcd.print("Schritte:");
+      lcd.print(stepCounter);
+      break;
+  }
+
+  delay(500); // Passe die Verzögerung nach Bedarf an
+}
+```
+In dem loop(){...}-Abschnitt beginnt nun das eigentliche Hauptprogramm. Zu Beginn des Loops wird der Knopfzustand ausgelesen und abgespeichert. Dementsprechend wird auch die Variable für den "ScreenState" angepasst. Daraufhin werden die Sensorwerte ausgelesen und darauf basierend die LEDs gesteuert. Beim Erreichen bestimmter Schwellenwerte leuchtet die grüne, gelbe oder rote LED. Danach werden die Sensorwerte zwecks Debugging auf dem Serial Monitor ausgegeben. 
+Je nach zuvor festgelegten "ScreenState" werden nun auf dem LCD-Display die entsprechenden Sensorwerte ausgegeben. Auf dem ersten Bildschirm werden Temperatur und Gaserkennung ausgegeben, auf den zweiten Bildschirm werden Luftdruck und Höhe angezeigt, und auf dem dritten Bildschirm wird die Anzahl der Schritte ausgegeben.
+
+### 4. Abschnitt (handleRoot- und handleNotFound-Methode)
+
+```C++
+void handleRoot() {
+  int mp135Value = analogRead(MP135_PIN);
+  float temperature = bmp.readTemperature();
+  float pressure = bmp.readPressure();
+  float altitude = bmp.readAltitude(1021.00);
+
+  String html = "<html><head><title>Sensor Data</title></head><body>";
+  html += "<h1>Sensor Data</h1>";
+  html += "<p>MP135 Value: " + String(mp135Value) + "</p>";
+  html += "<p>Temperature: " + String(temperature) + " °C</p>";
+  html += "<p>Pressure: " + String(pressure / 100) + " hPa</p>";
+  html += "<p>Altitude: " + String(altitude) + " m</p>";
+  html += "<p>Steps: " + String(stepCounter) + "</p>";
+  html += "</body></html>";
+
+  server.send(200, "text/html", html);
+}
+
+void handleNotFound() {
+  server.send(404, "text/plain", "404: Not Found");
+}
+```
+Diese beiden Methoden werden im 2. Abschnitt (also im setup()) aufgerufen. Sie definieren die HTML-Seite, die über die IP-Adresse des Microcontrollers aufgerufen werden kann. Die HTML-Seite zeigt alle Sensorwerte, die auch auf dem Display ausgegeben werden, an.
