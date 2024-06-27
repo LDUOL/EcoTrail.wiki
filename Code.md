@@ -53,7 +53,9 @@ unsigned long debounceDelay = 50;
 int lastButtonState = LOW;
 int buttonState = LOW;
 ```
-In dem 1. Abschnitt des Codes werden zunächst sämtliche Bibliotheken für die Komponenten importiert. Daraufhin werden die WLAN-Zugangsdaten für die Internetverbindung definiert.Es folgt die Initialisierung des Webservers, der PINs und der Sensorobjekte. Zudem werden verschiedene Variablen für den Schrittzähler und die spätere Display-Ausgabe per Knopfsteuerung festgelegt.
+In dem 1. Abschnitt des Codes werden zunächst sämtliche Bibliotheken für die Komponenten importiert. Daraufhin werden die WLAN-Zugangsdaten für die Internetverbindung definiert.
+
+Es folgt die Initialisierung des Webservers, der PINs und der Sensorobjekte. Zudem werden verschiedene Variablen für den Schrittzähler und die spätere Display-Ausgabe per Knopfsteuerung festgelegt.
 
 ### 2. Abschnitt (setup())
 
