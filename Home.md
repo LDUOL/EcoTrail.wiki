@@ -1,1 +1,1 @@
-Welcome to the EcoTrail wiki!
+In dieser Wiki dokumentieren wir unser Projekt "EcoTrail".
